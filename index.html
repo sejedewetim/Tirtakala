@@ -13,6 +13,9 @@
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyABWU2Xa6pxlI4u3nKmqUiZahTiCs2WCFo",
       authDomain: "tirtakala-237e3.firebaseapp.com",
+      // URL Realtime Database mengikuti URL yang dicantumkan pada panduan aplikasi.
+      // Jika URL di Firebase Console berbeda, gunakan URL Console tersebut.
+      databaseURL: "https://tirtakala-237e3-default-rtdb.asia-southeast1.firebasedatabase.app",
       projectId: "tirtakala-237e3",
       storageBucket: "tirtakala-237e3.firebasestorage.app",
       messagingSenderId: "763239175653",
@@ -94,7 +97,7 @@
         if (firebaseAppSingleton.options.projectId !== 'tirtakala-237e3') throw new Error('Firebase project mismatch');
         firebaseAuth = getAuth(firebaseAppSingleton);
         try { await setPersistence(firebaseAuth, browserLocalPersistence); } catch (error) { /* Existing browser session may still restore. */ }
-        { let pamDbUrl = ''; try { pamDbUrl = localStorage.getItem('tirtakala-firebase-dburl') || ''; } catch (e) {} firebaseDatabase = pamDbUrl ? getDatabase(firebaseAppSingleton, pamDbUrl) : getDatabase(firebaseAppSingleton); }
+        { let pamDbUrl = ''; try { pamDbUrl = localStorage.getItem('tirtakala-firebase-dburl') || ''; } catch (e) {} firebaseDatabase = getDatabase(firebaseAppSingleton, pamDbUrl || FIREBASE_CONFIG.databaseURL); }
         if (firebaseDatabase.app.options.projectId !== 'tirtakala-237e3') throw new Error('Realtime Database project mismatch');
         window.tirtakalaFirebase = { initializeFirebase, getFirebaseStatus, testFirebaseConnection, signIn: (email, password) => signInWithEmailAndPassword(firebaseAuth, email, password), auth: () => firebaseAuth, database: () => firebaseDatabase, profile: () => firebaseProfile, rulesTemplates: FIREBASE_RULES_TEMPLATES };
         if (connectedListener) connectedListener();
@@ -125,7 +128,8 @@
         }
         connectionRetryDelay = 1500;
       } catch (error) {
-        setFirebaseStatus('offline', 'Database URL belum tersedia atau konfigurasi Firebase gagal');
+        console.error('[TIRTAKALA] Inisialisasi Firebase gagal:', error);
+        setFirebaseStatus('error', 'Inisialisasi Firebase gagal: ' + (error?.message || error?.code || 'periksa URL database dan konfigurasi'));
         retryFirebaseInitialization();
       }
     }
