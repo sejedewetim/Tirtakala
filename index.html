@@ -11,13 +11,13 @@
     import { getDatabase, ref, get, set, update, onDisconnect, onValue, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js';
 
     const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyB4VY-imlec8t7tSWsJ5fpyp6Uyto3PVuc",
-      authDomain: "tirtakala-71f4f.firebaseapp.com",
-      projectId: "tirtakala-71f4f",
-      storageBucket: "tirtakala-71f4f.firebasestorage.app",
-      messagingSenderId: "608073400079",
-      appId: "1:608073400079:web:ce0324175828400023487a",
-      measurementId: "G-68E5H17Q4L"
+      apiKey: "AIzaSyABWU2Xa6pxlI4u3nKmqUiZahTiCs2WCFo",
+      authDomain: "tirtakala-237e3.firebaseapp.com",
+      projectId: "tirtakala-237e3",
+      storageBucket: "tirtakala-237e3.firebasestorage.app",
+      messagingSenderId: "763239175653",
+      appId: "1:763239175653:web:de6372fda7c4910d6a8b0c",
+      measurementId: "G-RYCMW83FHE"
     };
     const FIREBASE_RULES_TEMPLATES = {
       testing: `{
@@ -91,11 +91,11 @@
         setFirebaseStatus('waiting', 'Menghubungkan Firebase');
         const existingApps = getApps();
         firebaseAppSingleton = existingApps.find(app => app.options.projectId === FIREBASE_CONFIG.projectId) || initializeApp(FIREBASE_CONFIG, existingApps.length ? `tirtakala-${FIREBASE_CONFIG.projectId}` : undefined);
-        if (firebaseAppSingleton.options.projectId !== 'tirtakala-71f4f') throw new Error('Firebase project mismatch');
+        if (firebaseAppSingleton.options.projectId !== 'tirtakala-237e3') throw new Error('Firebase project mismatch');
         firebaseAuth = getAuth(firebaseAppSingleton);
         try { await setPersistence(firebaseAuth, browserLocalPersistence); } catch (error) { /* Existing browser session may still restore. */ }
         { let pamDbUrl = ''; try { pamDbUrl = localStorage.getItem('tirtakala-firebase-dburl') || ''; } catch (e) {} firebaseDatabase = pamDbUrl ? getDatabase(firebaseAppSingleton, pamDbUrl) : getDatabase(firebaseAppSingleton); }
-        if (firebaseDatabase.app.options.projectId !== 'tirtakala-71f4f') throw new Error('Realtime Database project mismatch');
+        if (firebaseDatabase.app.options.projectId !== 'tirtakala-237e3') throw new Error('Realtime Database project mismatch');
         window.tirtakalaFirebase = { initializeFirebase, getFirebaseStatus, testFirebaseConnection, signIn: (email, password) => signInWithEmailAndPassword(firebaseAuth, email, password), auth: () => firebaseAuth, database: () => firebaseDatabase, profile: () => firebaseProfile, rulesTemplates: FIREBASE_RULES_TEMPLATES };
         if (connectedListener) connectedListener();
         connectedListener = onValue(ref(firebaseDatabase, '/.info/connected'), snapshot => {
@@ -131,7 +131,7 @@
     }
     async function bootstrapFirebaseUser(user) {
       return true; /* Alur profil lama dinonaktifkan; sinkronisasi memakai pamShared. */
-      if (!firebaseDatabase || !user || firebaseAppSingleton?.options?.projectId !== 'tirtakala-71f4f') return false;
+      if (!firebaseDatabase || !user || firebaseAppSingleton?.options?.projectId !== 'tirtakala-237e3') return false;
       setFirebaseStatus('waiting', 'Memuat data cloud');
       try {
         const profileSnapshot = await get(ref(firebaseDatabase, `profiles/${user.uid}`));
@@ -9131,7 +9131,7 @@ root.render(/*#__PURE__*/React.createElement(TirtakalaApp, null));
                         <pre className="overflow-x-auto rounded-lg bg-slate-900 p-2 text-[11px] text-emerald-300">{PAM_SYNC_RULES}</pre>
                         <button type="button" className="rounded bg-slate-200 px-2 py-1 font-semibold text-slate-700" onClick={copyRules}>{copied ? 'Tersalin ✓' : 'Salin Rules'}</button>
                         <p><b>4.</b> Jika koneksi gagal, isi <b>Database URL</b> (lihat di Realtime Database, bagian atas), lalu simpan:</p>
-                        <div className="flex gap-2"><input value={dbUrl} onChange={e => setDbUrl(e.target.value)} placeholder="https://tirtakala-71f4f-default-rtdb.asia-southeast1.firebasedatabase.app" className="min-w-0 flex-1 rounded border border-slate-300 px-2 py-1 text-[11px]" /><button type="button" className="rounded bg-teal-600 px-3 py-1 font-bold text-white" onClick={saveUrl}>Simpan</button></div>
+                        <div className="flex gap-2"><input value={dbUrl} onChange={e => setDbUrl(e.target.value)} placeholder="https://tirtakala-237e3-default-rtdb.asia-southeast1.firebasedatabase.app" className="min-w-0 flex-1 rounded border border-slate-300 px-2 py-1 text-[11px]" /><button type="button" className="rounded bg-teal-600 px-3 py-1 font-bold text-white" onClick={saveUrl}>Simpan</button></div>
                       </div>
                     )}
                   </div>
